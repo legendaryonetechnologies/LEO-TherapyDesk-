@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-bg: #F7F8FC;
+    --app-surface: #FFFFFF;
+    --app-border: #E5E3F0;
+    --app-text: #2F3F54;
+    --app-muted: #64748B;
+    --brand-primary: #7454B5;
+    --brand-secondary: #5F84B0;
+  }
+
+  .dark {
+    --app-bg: #14151F;
+    --app-surface: #1C1D2A;
+    --app-border: #2C2E42;
+    --app-text: #E6EDF5;
+    --app-muted: #94A3B8;
+    --brand-primary: #AE97DB;
+    --brand-secondary: #82A2C6;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  * {
+    @apply border-lilac-200/70 dark:border-slateBlue-800/70;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-surface-darkCard rounded-xl border border-lilac-200/70 dark:border-slateBlue-800/70 shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilac-500/60 focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-lilac-600 text-white hover:bg-lilac-700 active:bg-lilac-800 shadow-sm dark:bg-lilac-500 dark:hover:bg-lilac-600;
+  }
+
+  .btn-secondary {
+    @apply btn bg-slateBlue-50 text-slateBlue-800 border border-slateBlue-200 hover:bg-slateBlue-100 dark:bg-surface-darkSubtle dark:text-slateBlue-100 dark:border-slateBlue-700 dark:hover:bg-slateBlue-800/60;
+  }
+
+  .btn-ghost {
+    @apply btn text-slateBlue-700 hover:bg-lilac-50 dark:text-slateBlue-200 dark:hover:bg-surface-darkSubtle;
+  }
+
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-700 shadow-sm;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slateBlue-200 bg-white px-3 py-2 text-sm text-slateBlue-900 placeholder:text-slateBlue-400 transition-colors focus:border-lilac-500 focus:outline-none focus:ring-2 focus:ring-lilac-500/20 disabled:bg-slateBlue-50 disabled:text-slateBlue-500 dark:border-slateBlue-700 dark:bg-surface-darkSubtle dark:text-slateBlue-100 dark:placeholder:text-slateBlue-500 dark:focus:border-lilac-400;
+  }
+
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slateBlue-600 dark:text-slateBlue-300 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+
+  .table-th {
+    @apply px-3.5 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-slateBlue-600 dark:text-slateBlue-300 bg-lilac-50/70 dark:bg-surface-darkSubtle whitespace-nowrap select-none;
+  }
+
+  .table-td {
+    @apply px-3.5 py-3 text-sm text-slateBlue-800 dark:text-slateBlue-100 align-middle;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-lilac-300/60 dark:bg-slateBlue-700/70 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-lilac-400/80 dark:bg-slateBlue-600;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #1E2836 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #CFDCEB !important;
+  }
+}
+.print-only {
+  display: none;
+}
